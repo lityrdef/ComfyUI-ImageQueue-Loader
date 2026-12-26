@@ -1,0 +1,9 @@
+{
+  "name": "image-queue-loader-tests",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free Node tests for Image Queue Loader pure frontend state.",
+  "scripts": {
+    "test": "node --test test_frontend.mjs"
+  }
+}

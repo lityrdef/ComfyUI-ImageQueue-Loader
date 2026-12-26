@@ -1,0 +1,12 @@
+{
+  "name": "comfyui-image-queue-loader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Image Queue Loader — professional serial image queues for ComfyUI",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/test_frontend.mjs",
+    "check": "node --check web/image_queue_loader.js && node --test tests/test_frontend.mjs"
+  }
+}

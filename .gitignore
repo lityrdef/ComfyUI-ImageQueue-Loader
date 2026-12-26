@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local release/QA artifacts
+dist/
+tests/artifacts/
+tests/obscura-fonts/
+tests/e2e-*.mjs
+tests/profile-resize.mjs
+tests/capture-docs.mjs
+tests/test_backend.py
+tests/verify_outputs.py
+tests/make_fixtures.py
+tests/make_banner.py
+tests/fixtures/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,40 @@
+name: Release package
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m py_compile __init__.py node.py
+      - run: node --check web/image_queue_loader.js
+      - run: node --test tests/test_frontend.mjs
+      - run: python tests/test_package.py
+      - name: Build ComfyUI Manager-compatible archive
+        run: |
+          mkdir -p build/ComfyUI-ImageQueue-Loader
+          cp -R __init__.py node.py web README.md README.zh-CN.md LICENSE build/ComfyUI-ImageQueue-Loader/
+          cd build && zip -r ../ComfyUI-ImageQueue-Loader.zip ComfyUI-ImageQueue-Loader
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ComfyUI-ImageQueue-Loader
+          path: ComfyUI-ImageQueue-Loader.zip
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" ComfyUI-ImageQueue-Loader.zip --generate-notes --title "$GITHUB_REF_NAME"
