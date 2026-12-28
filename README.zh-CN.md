@@ -8,6 +8,7 @@
 
 [![CI](https://github.com/lityrdef/ComfyUI-ImageQueue-Loader/actions/workflows/ci.yml/badge.svg)](https://github.com/lityrdef/ComfyUI-ImageQueue-Loader/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3da639.svg)](LICENSE)
+[![Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-f59e0b.svg)](https://github.com/lityrdef/ComfyUI-ImageQueue-Loader/releases)
 [![ComfyUI 0.50.0 tested](https://img.shields.io/badge/ComfyUI-0.50.0%20tested-4f8cff.svg)](https://github.com/comfyanonymous/ComfyUI)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [架构说明](docs/ARCHITECTURE.md) · [验证报告](docs/VERIFICATION.md) · [更新日志](CHANGELOG.md)
@@ -52,6 +53,21 @@ ComfyUI 原生 **Load Image** 一次只加载一张图；批量加载又常常�
 </table>
 
 **每个节点底部都有简短的内置使用说明**，不用翻文档就知道当前版本怎么操作。
+
+每个版本还有克制而独立的画布配色，一眼即可分辨：Core 石板蓝、Select 玉绿、Order 鸢尾紫、Studio 古铜棕。它们只是默认外观，用户手动自定义的节点颜色会被保留。
+
+## 真实图片示例集
+
+以下截图全部使用同一组四张真实照片，覆盖竖图、横图、日间、夜景与低调棚拍等不同场景。公开副本已重新命名、统一转换到 sRGB、按网页尺寸压缩并移除 EXIF/GPS 等元数据；原始文件保持不变。
+
+<table>
+<tr>
+<td width="25%" align="center"><a href="docs/examples/example-01-still-life.jpg"><img src="docs/examples/example-01-still-life.jpg" alt="暗调静物与骷髅咖啡杯"></a><br><sub><b>01</b> · 暗调静物 · 832×1216</sub></td>
+<td width="25%" align="center"><a href="docs/examples/example-02-daylight.jpg"><img src="docs/examples/example-02-daylight.jpg" alt="柔光日间人像"></a><br><sub><b>02</b> · 日间人像 · 1280×960</sub></td>
+<td width="25%" align="center"><a href="docs/examples/example-03-evening.jpg"><img src="docs/examples/example-03-evening.jpg" alt="夜晚街头人像"></a><br><sub><b>03</b> · 夜景人像 · 1280×960</sub></td>
+<td width="25%" align="center"><a href="docs/examples/example-04-studio.jpg"><img src="docs/examples/example-04-studio.jpg" alt="暗调棚拍人像"></a><br><sub><b>04</b> · 棚拍人像 · 690×1271</sub></td>
+</tr>
+</table>
 
 ## Studio 悬停预览
 
@@ -140,7 +156,7 @@ Run 只处理**选中的图片**，保持队列中的相对顺序；未选图片
 #### 每张重复次数
 
 - “每张重复 `[n]` 次”，整数 `1–99`，默认 `1`，随工作流保存。
-- 先排序选中项，再逐张连续重复：红、绿 ×2 → `红、红、绿、绿`。
+- 先排序选中项，再逐张连续重复：图片 `A、B` ×2 → `A、A、B、B`。
 - 进度显示轮次：`执行中 2/4 · 文件名 · 第 2/2 次`。
 - 每次提交带唯一隐藏 `run_token`，相同图片的重复轮次会**真实重新执行并各自保存输出**，不会命中上一轮缓存直接复用。普通 API 调用留空保持原生内容 SHA-256 缓存。
 
@@ -203,6 +219,8 @@ Run 只处理**选中的图片**，保持队列中的相对顺序；未选图片
 | 套件 | 结果 |
 |---|---:|
 | 后端 V3 schema / 指纹 / 校验 / 原生张量契约 | 通过 |
+| 无依赖前端单元测试 — 状态、排序、资源校验、版本配色 | **13 / 13** |
+| Python 包契约测试 — 结构、元数据、版本一致性 | **4 / 4** |
 | Core — Obscura 端到端 | **34 / 34** |
 | Select — 多选、批量清理、仅运行选中项 | **28 / 28** |
 | Order — 前移/后移、内部拖动、逆序运行、进度 | **22 / 22** |
@@ -210,6 +228,7 @@ Run 只处理**选中的图片**，保持队列中的相对顺序；未选图片
 | Order — 真实 Chromium 原生拖动＋五种顺序＋6 次洗牌 / 40 个 prompt | **15 / 15** |
 | Studio — 真实指针 2 秒定时 / 提前移开 / 512px 预览 | **10 / 10** |
 | Studio — 真实 Chromium 上传 8 张 50MP 原图生成 WebP 资源 | 通过 |
+| 展示集 — 四张公开示例生成 192px 缩略图、不同宽高比的 ≤512px 预览、真实悬停与节点连线 | 通过 |
 
 关键证据：
 
@@ -233,7 +252,7 @@ python tests/test_package.py
 
 ## 版本历史
 
-见 [CHANGELOG.md](CHANGELOG.md)。公开 v1.0.0 将早期内部版本统一为专业命名，并作为首个正式 GitHub 发布。
+见 [CHANGELOG.md](CHANGELOG.md)。公开 **v1.1.0** 新增真实照片示例集、四版本独立画布配色、全新文档截图及版本元数据；**v1.0.0** 将早期内部版本统一为专业命名并完成首个正式 GitHub 发布。
 
 ## 许可
 

@@ -9,6 +9,8 @@ from .node import (
     ImageQueueLoaderStudio,
 )
 
+__version__ = "1.1.0"
+
 
 class ImageQueueLoaderExtension(ComfyExtension):
     async def get_node_list(self):
@@ -26,4 +28,4 @@ async def comfy_entrypoint():
 
 WEB_DIRECTORY = "./web"
 
-__all__ = ["comfy_entrypoint", "WEB_DIRECTORY"]
+__all__ = ["comfy_entrypoint", "WEB_DIRECTORY", "__version__"]

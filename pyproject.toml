@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-image-queue-loader"
-version = "1.0.0"
+version = "1.1.0"
 description = "Professional serial image queues for ComfyUI: drag, select, order, preview, repeat, and stop-after-current."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,6 +13,12 @@ classifiers = [
     "Programming Language :: JavaScript",
     "Topic :: Multimedia :: Graphics",
 ]
+
+[project.urls]
+Homepage = "https://github.com/lityrdef/ComfyUI-ImageQueue-Loader"
+Repository = "https://github.com/lityrdef/ComfyUI-ImageQueue-Loader"
+Issues = "https://github.com/lityrdef/ComfyUI-ImageQueue-Loader/issues"
+Changelog = "https://github.com/lityrdef/ComfyUI-ImageQueue-Loader/blob/main/CHANGELOG.md"
 
 [tool.ruff]
 line-length = 120

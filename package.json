@@ -1,6 +1,6 @@
 {
   "name": "comfyui-image-queue-loader",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Image Queue Loader — professional serial image queues for ComfyUI",

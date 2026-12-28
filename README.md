@@ -8,6 +8,7 @@
 
 [![CI](https://github.com/lityrdef/ComfyUI-ImageQueue-Loader/actions/workflows/ci.yml/badge.svg)](https://github.com/lityrdef/ComfyUI-ImageQueue-Loader/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3da639.svg)](LICENSE)
+[![Release v1.1.0](https://img.shields.io/badge/release-v1.1.0-f59e0b.svg)](https://github.com/lityrdef/ComfyUI-ImageQueue-Loader/releases)
 [![ComfyUI 0.50.0 tested](https://img.shields.io/badge/ComfyUI-0.50.0%20tested-4f8cff.svg)](https://github.com/comfyanonymous/ComfyUI)
 [![No dependencies](https://img.shields.io/badge/dependencies-none-22c55e.svg)](#installation)
 
@@ -56,6 +57,21 @@ Every edition shares the same native `IMAGE / MASK` contract. Choose the amount 
 </table>
 
 Every node displays a **short built-in usage guide** at the bottom — no manual lookup required while building a graph.
+
+Each edition also carries a quiet canvas accent so it is recognizable at a glance: slate blue for Core, jade for Select, iris for Order, and copper for Studio. These are only defaults — user-customized node colors are preserved.
+
+## Example gallery
+
+All screenshots below use one coherent four-photo example set covering portrait and landscape compositions, daylight, evening, and low-key studio lighting. The public copies are renamed, color-managed to sRGB, resized for the web, and stripped of EXIF/GPS/metadata; the originals stay untouched.
+
+<table>
+<tr>
+<td width="25%" align="center"><a href="docs/examples/example-01-still-life.jpg"><img src="docs/examples/example-01-still-life.jpg" alt="Dark still-life with coffee cup"></a><br><sub><b>01</b> · Still life · 832×1216</sub></td>
+<td width="25%" align="center"><a href="docs/examples/example-02-daylight.jpg"><img src="docs/examples/example-02-daylight.jpg" alt="Soft daylight fashion portrait"></a><br><sub><b>02</b> · Daylight · 1280×960</sub></td>
+<td width="25%" align="center"><a href="docs/examples/example-03-evening.jpg"><img src="docs/examples/example-03-evening.jpg" alt="Evening street portrait"></a><br><sub><b>03</b> · Evening · 1280×960</sub></td>
+<td width="25%" align="center"><a href="docs/examples/example-04-studio.jpg"><img src="docs/examples/example-04-studio.jpg" alt="Low-key studio fashion portrait"></a><br><sub><b>04</b> · Studio · 690×1271</sub></td>
+</tr>
+</table>
 
 ## Studio in action
 
@@ -165,7 +181,7 @@ Everything in Order, plus:
 
 - `每张重复 [n] 次`, integer `1–99`, default `1`.
 - Selected items are ordered first, then each item repeats **consecutively**:
-  `red, green` × 2 → `red, red, green, green`.
+  images `A, B` × 2 → `A, A, B, B`.
 - Progress includes round: `执行中 2/4 · filename · 第 2/2 次`.
 - Every submission carries an internal unique `run_token`, so repeated identical images are **fresh executions with distinct outputs**, not cached copies. API calls without a token keep native content-hash caching.
 
@@ -246,6 +262,8 @@ Tested against a live ComfyUI instance using **Obscura 0.2.6 headless** and **re
 | Suite | Result |
 |---|---:|
 | Backend V3 schema / fingerprint / validation / native tensor contract | Passed |
+| Dependency-free frontend unit tests — state, ordering, validation, edition accents | **13 / 13** |
+| Python package contracts — structure, metadata, versions | **4 / 4** |
 | Core — Obscura end-to-end | **34 / 34** |
 | Select — selection, bulk cleanup, selected-only run | **28 / 28** |
 | Order — move, drag reorder, reverse run, progress | **22 / 22** |
@@ -253,6 +271,7 @@ Tested against a live ComfyUI instance using **Obscura 0.2.6 headless** and **re
 | Order — real Chromium native drag + five modes + 6 shuffles / 40 prompts | **15 / 15** |
 | Studio — real pointer 2s timing / early leave / 512px popup | **10 / 10** |
 | Studio — real Chromium upload of eight 50MP photos → WebP assets | Passed |
+| Gallery — four public photos → 192px thumbs, varied-aspect ≤512px previews, real hover & connected workflow | Passed |
 
 Highlights:
 
@@ -276,7 +295,7 @@ No package installation is needed for these checks. See [CONTRIBUTING.md](CONTRI
 
 ## Version history
 
-See [CHANGELOG.md](CHANGELOG.md). Public v1.0.0 consolidates the earlier tiers under a professional, discoverable naming scheme and is the first public GitHub release.
+See [CHANGELOG.md](CHANGELOG.md). Public **v1.1.0** adds the real-photo example gallery, per-edition canvas accents, refreshed documentation, and version metadata. **v1.0.0** consolidated the earlier tiers under a professional, discoverable naming scheme as the first public GitHub release.
 
 ## License
 

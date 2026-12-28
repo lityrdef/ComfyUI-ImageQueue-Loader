@@ -163,6 +163,10 @@ Eight 6144×8192 JPEGs are ~402 megapixels total. As RGB bitmaps that is ~1.15GB
 - The popup is a fixed, non-interactive `<body>` overlay positioned beside the source tile and clamped to the viewport.
 - Source is prioritized as `item.preview` → preview cache → thumb → `/view` fallback.
 
+### Edition accents
+
+`NODE_APPEARANCE` assigns each mode a dark title/body pair (Core slate blue, Select jade, Order iris, Studio copper). `applyEditionAppearance` fills only empty `color` / `bgcolor` fields, so colors explicitly chosen by a user and saved in a graph are left untouched. The accents are purely presentational and do not affect serialization, queue state, or backend execution.
+
 ## 6. Deliberate limits
 
 - One loader node per workflow. Multiple independent queue drivers would make submission ordering ambiguous.

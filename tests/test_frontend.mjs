@@ -141,3 +141,36 @@ test('all five execution modes are offered with human-readable labels', () => {
   assert.deepEqual(Object.keys(api.ORDER_MODES), ['forward', 'reverse', 'nameAsc', 'nameDesc', 'random']);
   for (const label of Object.values(api.ORDER_MODES)) assert.ok(label.length > 0);
 });
+
+test('each edition has a distinct, valid dark canvas accent', () => {
+  assert.deepEqual(Object.keys(api.NODE_APPEARANCE), ['base', 'plus', 'ultra', 'max']);
+  const titles = new Set();
+  const bodies = new Set();
+  for (const theme of Object.values(api.NODE_APPEARANCE)) {
+    assert.match(theme.title, /^#[0-9A-F]{6}$/i);
+    assert.match(theme.body, /^#[0-9A-F]{6}$/i);
+    const luminance = value => parseInt(value.slice(1, 3), 16) * 0.2126 + parseInt(value.slice(3, 5), 16) * 0.7152 + parseInt(value.slice(5, 7), 16) * 0.0722;
+    assert.ok(luminance(theme.title) < 160, 'title accent should stay dark enough for white labels');
+    assert.ok(luminance(theme.body) < 70, 'body accent should stay dark');
+    titles.add(theme.title);
+    bodies.add(theme.body);
+  }
+  assert.equal(titles.size, 4);
+  assert.equal(bodies.size, 4);
+});
+
+test('appearance applies only as a default and never overwrites user-customized colors', () => {
+  const fresh = {};
+  assert.equal(api.applyEditionAppearance(fresh, 'max'), true);
+  assert.equal(fresh.color, api.NODE_APPEARANCE.max.title);
+  assert.equal(fresh.bgcolor, api.NODE_APPEARANCE.max.body);
+
+  const custom = { color: '#112233', bgcolor: '#445566' };
+  assert.equal(api.applyEditionAppearance(custom, 'ultra'), false);
+  assert.deepEqual(custom, { color: '#112233', bgcolor: '#445566' });
+
+  const partial = { color: '#abcdef' };
+  assert.equal(api.applyEditionAppearance(partial, 'plus'), true);
+  assert.deepEqual(partial, { color: '#abcdef', bgcolor: api.NODE_APPEARANCE.plus.body });
+  assert.equal(api.applyEditionAppearance({}, 'unknown'), false);
+});

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +53,16 @@ def test_frontend_contains_professional_guidance_and_has_no_machine_paths():
         assert text in source
     for forbidden in ("node_modules", "http://", "https://", "webhook"):
         assert forbidden not in source
+
+
+def test_release_versions_are_consistent():
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    package = __import__("json").loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    init_source = (ROOT / "__init__.py").read_text(encoding="utf-8")
+    version = project["version"]
+    assert version == package["version"] == "1.1.0"
+    assert f'__version__ = "{version}"' in init_source
+    assert project["urls"]["Repository"] == "https://github.com/lityrdef/ComfyUI-ImageQueue-Loader"
 
 
 if __name__ == "__main__":

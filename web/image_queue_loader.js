@@ -21,6 +21,14 @@ const GUIDE_TEXT = Object.freeze({
     ultra: "拖动缩略图排序 · 选择执行顺序；仅运行选中项，并在工具栏显示实时进度。",
     max: "悬停缩略图 2 秒高清预览 · 每张可重复 1–99 次 · 停止后续会在当前工作流完成后生效。",
 });
+// Quiet, dark canvas accents make the four editions recognizable at a glance.
+// Only unset colors receive a default; user-customized node colors are kept.
+const NODE_APPEARANCE = Object.freeze({
+    base: Object.freeze({ title: "#325B78", body: "#182B38" }),
+    plus: Object.freeze({ title: "#2C6B5A", body: "#17322D" }),
+    ultra: Object.freeze({ title: "#5A4B8C", body: "#28213F" }),
+    max: Object.freeze({ title: "#946533", body: "#372718" }),
+});
 const IMAGE_EXT = /\.(avif|bmp|gif|jpe?g|png|tiff?|webp)$/i;
 const THUMB_SIDE = 192;
 const PREVIEW_MAX_SIDE = 512;
@@ -295,6 +303,21 @@ function displayNameFor(node) {
     if (isUltraNode(node)) return DISPLAY_NAMES.order;
     if (isPlusNode(node)) return DISPLAY_NAMES.select;
     return DISPLAY_NAMES.base;
+}
+
+function applyEditionAppearance(node, mode) {
+    const theme = NODE_APPEARANCE[mode];
+    if (!node || !theme) return false;
+    let changed = false;
+    if (!node.color) {
+        node.color = theme.title;
+        changed = true;
+    }
+    if (!node.bgcolor) {
+        node.bgcolor = theme.body;
+        changed = true;
+    }
+    return changed;
 }
 
 function orderItemsForRun(items, orderMode) {
@@ -963,6 +986,7 @@ function setupNode(node, mode = "base") {
     const maxMode = mode === "max";
     const plusMode = mode === "plus" || mode === "ultra" || maxMode;
     const ultraMode = mode === "ultra" || maxMode;
+    applyEditionAppearance(node, mode);
     ensureStyle();
     node.properties = node.properties || {};
     if (!node.properties[PROP_KEY]) node.properties[PROP_KEY] = { version: 1, items: [] };
@@ -1857,7 +1881,9 @@ app.registerExtension({
 export const __testing = Object.freeze({
     DISPLAY_NAMES,
     GUIDE_TEXT,
+    NODE_APPEARANCE,
     ORDER_MODES,
+    applyEditionAppearance,
     normalizeState,
     orderItemsForRun,
     hasReorderGap,

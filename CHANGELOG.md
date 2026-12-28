@@ -2,6 +2,26 @@
 
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/) and semantic versioning.
 
+## [1.1.0] — 2026-12-28
+
+### Added
+
+- Curated real-photo example gallery: four public, metadata-free sRGB JPEG copies in `docs/examples/`, with portrait/landscape variety and a dedicated gallery in both READMEs.
+- Quiet edition-specific canvas accents (slate blue Core, jade Select, iris Order, copper Studio), implemented independently for this suite. Existing user-customized node colors are never overwritten.
+- Real Chromium documentation captures using the public example photos: refreshed banner, all four node previews, connected Order workflow, and Studio hover preview.
+- `__version__ = "1.1.0"` and consistent Python/Node package metadata; project homepage, repository, issues, and changelog links.
+- Public unit coverage for edition accents and release-version consistency.
+
+### Changed
+
+- README and Chinese README now showcase the real example set and the refreshed screenshots instead of synthetic pixel-labelled demo imagery.
+- Verification report records real-photo thumbnail/preview aspect ratios, actual pointer hover dimensions, and theme defaults.
+
+### Notes
+
+- Functional regression fixtures remain deterministic pixel-labelled images so ordering and pixel assertions stay exact; they are QA-only and are not published as product examples.
+- Evaluated [1038lab/ComfyUI-QwenVL](https://github.com/1038lab/ComfyUI-QwenVL) as a design reference. Its model-inference domain and GPL-3.0 implementation were not copied or added as dependencies; only independent, compatible UX ideas (accent themes and package presentation) were adopted.
+
 ## [1.0.0] — 2026-12-26
 
 First public release. The four iterations are consolidated under one professional product name and discoverable node titles.
